@@ -5,8 +5,10 @@
 import * as userController from './userController'
 import * as healthController from './healthController'
 import * as chatHistoryController from './chatHistoryController'
+import * as appController from './appController'
 export default {
   userController,
   healthController,
   chatHistoryController,
+  appController,
 }

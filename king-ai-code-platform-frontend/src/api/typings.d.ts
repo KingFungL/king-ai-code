@@ -71,6 +71,12 @@ declare namespace API {
     message?: string
   }
 
+  type BaseResponseBoolean = {
+    code?: number
+    data?: boolean
+    message?: string
+  }
+
   type BaseResponseUser = {
     code?: number
     data?: User
@@ -176,5 +182,40 @@ declare namespace API {
     userProfile?: string
     userRole?: string
     createTime?: string
+  }
+
+  // App 相关类型
+  type AppVO = {
+    id?: number
+    appName?: string
+    cover?: string
+    initPrompt?: string
+    codeGenType?: string
+    deployKey?: string
+    deployedTime?: string
+    priority?: number
+    userId?: number
+    createTime?: string
+    updateTime?: string
+    user?: UserVO
+  }
+
+  type BaseResponseAppVO = {
+    code?: number
+    data?: AppVO
+    message?: string
+  }
+
+  type AppUpdateRequest = {
+    id: number
+    appName?: string
+    cover?: string
+  }
+
+  type AppAdminUpdateRequest = {
+    id: number
+    appName?: string
+    cover?: string
+    priority?: number
   }
 }
