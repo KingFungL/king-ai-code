@@ -4,7 +4,9 @@
 // API 唯一标识：
 import * as userController from './userController'
 import * as healthController from './healthController'
+import * as chatHistoryController from './chatHistoryController'
 export default {
   userController,
   healthController,
+  chatHistoryController,
 }

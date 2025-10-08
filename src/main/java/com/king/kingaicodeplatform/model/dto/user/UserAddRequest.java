@@ -1,4 +1,4 @@
-package com.king.kingaicodeplatform.model.dto;
+package com.king.kingaicodeplatform.model.dto.user;
 
 import lombok.Data;
 

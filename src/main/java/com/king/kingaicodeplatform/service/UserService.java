@@ -2,7 +2,7 @@ package com.king.kingaicodeplatform.service;
 
 import com.mybatisflex.core.query.QueryWrapper;
 import com.mybatisflex.core.service.IService;
-import com.king.kingaicodeplatform.model.dto.UserQueryRequest;
+import com.king.kingaicodeplatform.model.dto.user.UserQueryRequest;
 import com.king.kingaicodeplatform.model.entity.User;
 import com.king.kingaicodeplatform.model.vo.LoginUserVO;
 import com.king.kingaicodeplatform.model.vo.UserVO;

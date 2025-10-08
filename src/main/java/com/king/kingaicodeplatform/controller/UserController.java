@@ -1,6 +1,7 @@
 package com.king.kingaicodeplatform.controller;
 
 import cn.hutool.core.bean.BeanUtil;
+import com.king.kingaicodeplatform.model.dto.user.UserRegisterRequest;
 import com.mybatisflex.core.paginate.Page;
 import com.king.kingaicodeplatform.annotation.AuthCheck;
 import com.king.kingaicodeplatform.common.BaseResponse;
@@ -10,7 +11,10 @@ import com.king.kingaicodeplatform.constant.UserConstant;
 import com.king.kingaicodeplatform.exception.BusinessException;
 import com.king.kingaicodeplatform.exception.ErrorCode;
 import com.king.kingaicodeplatform.exception.ThrowUtils;
-import com.king.kingaicodeplatform.model.dto.*;
+import com.king.kingaicodeplatform.model.dto.user.UserLoginRequest;
+import com.king.kingaicodeplatform.model.dto.user.UserAddRequest;
+import com.king.kingaicodeplatform.model.dto.user.UserUpdateRequest;
+import com.king.kingaicodeplatform.model.dto.user.UserQueryRequest;
 import com.king.kingaicodeplatform.model.vo.LoginUserVO;
 import com.king.kingaicodeplatform.model.vo.UserVO;
 import jakarta.annotation.Resource;
@@ -45,7 +49,9 @@ public class UserController {
      */
     @PostMapping("/register")
     public BaseResponse<Long> userRegister(@RequestBody UserRegisterRequest userRegisterRequest) {
-        ThrowUtils.throwIf(userRegisterRequest == null, ErrorCode.PARAMS_ERROR);
+        if (userRegisterRequest == null) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR);
+        }
         String userAccount = userRegisterRequest.getUserAccount();
         String userPassword = userRegisterRequest.getUserPassword();
         String checkPassword = userRegisterRequest.getCheckPassword();
@@ -62,7 +68,9 @@ public class UserController {
      */
     @PostMapping("/login")
     public BaseResponse<LoginUserVO> userLogin(@RequestBody UserLoginRequest userLoginRequest, HttpServletRequest request) {
-        ThrowUtils.throwIf(userLoginRequest == null, ErrorCode.PARAMS_ERROR);
+        if (userLoginRequest == null) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR);
+        }
         String userAccount = userLoginRequest.getUserAccount();
         String userPassword = userLoginRequest.getUserPassword();
         LoginUserVO loginUserVO = userService.userLogin(userAccount, userPassword, request);
@@ -165,7 +173,9 @@ public class UserController {
     @PostMapping("/list/page/vo")
     @AuthCheck(mustRole = UserConstant.ADMIN_ROLE)
     public BaseResponse<Page<UserVO>> listUserVOByPage(@RequestBody UserQueryRequest userQueryRequest) {
-        ThrowUtils.throwIf(userQueryRequest == null, ErrorCode.PARAMS_ERROR);
+        if (userQueryRequest == null) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR);
+        }
         long pageNum = userQueryRequest.getPageNum();
         long pageSize = userQueryRequest.getPageSize();
         Page<User> userPage = userService.page(Page.of(pageNum, pageSize),

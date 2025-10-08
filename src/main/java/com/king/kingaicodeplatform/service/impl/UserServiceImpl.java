@@ -7,7 +7,7 @@ import com.mybatisflex.core.query.QueryWrapper;
 import com.mybatisflex.spring.service.impl.ServiceImpl;
 import com.king.kingaicodeplatform.exception.BusinessException;
 import com.king.kingaicodeplatform.exception.ErrorCode;
-import com.king.kingaicodeplatform.model.dto.UserQueryRequest;
+import com.king.kingaicodeplatform.model.dto.user.UserQueryRequest;
 import com.king.kingaicodeplatform.model.entity.User;
 import com.king.kingaicodeplatform.mapper.UserMapper;
 import com.king.kingaicodeplatform.model.enums.UserRoleEnum;
