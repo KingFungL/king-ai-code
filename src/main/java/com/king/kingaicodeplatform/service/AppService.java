@@ -1,6 +1,7 @@
 package com.king.kingaicodeplatform.service;
 
 import com.king.kingaicodeplatform.model.dto.app.AppQueryRequest;
+import com.king.kingaicodeplatform.model.dto.app.AppAddRequest;
 import com.king.kingaicodeplatform.model.entity.User;
 import com.king.kingaicodeplatform.model.vo.AppVO;
 import com.mybatisflex.core.query.QueryWrapper;
@@ -36,6 +37,15 @@ public interface AppService extends IService<App> {
     String deployApp(Long appId, User loginUser);
 
     /**
+     * 创建应用
+     *
+     * @param appAddRequest 创建请求
+     * @param loginUser     登录用户
+     * @return 应用ID
+     */
+    Long createApp(AppAddRequest appAddRequest, User loginUser);
+
+    /**
      * 获取应用封装类
      *
      * @param app
@@ -58,5 +68,13 @@ public interface AppService extends IService<App> {
      * @return
      */
     QueryWrapper getQueryWrapper(AppQueryRequest appQueryRequest);
+
+    /**
+     * 异步生成应用截图并更新封面
+     *
+     * @param appId  应用ID
+     * @param appUrl 应用访问URL
+     */
+    void generateAppScreenshotAsync(Long appId, String appUrl);
 
 }

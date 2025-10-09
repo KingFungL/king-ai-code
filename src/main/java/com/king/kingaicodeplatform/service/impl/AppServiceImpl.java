@@ -6,6 +6,7 @@ import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.util.RandomUtil;
 import cn.hutool.core.util.StrUtil;
 import com.king.kingaicodeplatform.core.AiCodeGeneratorFacade;
+import com.king.kingaicodeplatform.ai.AiCodeGenTypeRoutingService;
 import com.king.kingaicodeplatform.model.entity.ChatHistory;
 import com.king.kingaicodeplatform.model.enums.ChatMessageTypeEnum;
 import com.king.kingaicodeplatform.exception.BusinessException;
@@ -24,6 +25,7 @@ import com.king.kingaicodeplatform.service.AppService;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
 import com.king.kingaicodeplatform.model.dto.app.AppQueryRequest;
+import com.king.kingaicodeplatform.model.dto.app.AppAddRequest;
 import com.king.kingaicodeplatform.model.enums.CodeGenTypeEnum;
 import com.king.kingaicodeplatform.constant.AppConstant;
 import reactor.core.publisher.Flux;
@@ -52,6 +54,9 @@ public class AppServiceImpl extends ServiceImpl<AppMapper, App> implements AppSe
 
     @Resource
     private ChatHistoryService chatHistoryService;
+
+    @Resource
+    private AiCodeGenTypeRoutingService aiCodeGenTypeRoutingService;
 
     @Override
     public Flux<String> chatToGenCode(Long appId, String message, User loginUser) {
@@ -102,6 +107,30 @@ public class AppServiceImpl extends ServiceImpl<AppMapper, App> implements AppSe
     }
 
     @Override
+    public Long createApp(AppAddRequest appAddRequest, User loginUser) {
+        if (appAddRequest == null) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR, "请求参数为空");
+        }
+        if (loginUser == null) {
+            throw new BusinessException(ErrorCode.NOT_LOGIN_ERROR, "未登录");
+        }
+        String initPrompt = appAddRequest.getInitPrompt();
+        ThrowUtils.throwIf(StrUtil.isBlank(initPrompt), ErrorCode.PARAMS_ERROR, "初始 prompt 不能为空");
+        App app = new App();
+        BeanUtil.copyProperties(appAddRequest, app);
+        app.setUserId(loginUser.getId());
+        app.setAppName(initPrompt.substring(0, Math.min(initPrompt.length(), 12)));
+        CodeGenTypeEnum selected = aiCodeGenTypeRoutingService != null ? aiCodeGenTypeRoutingService.routeCodeGenType(initPrompt) : CodeGenTypeEnum.MULTI_FILE;
+        if (selected == null) {
+            selected = CodeGenTypeEnum.MULTI_FILE;
+        }
+        app.setCodeGenType(selected.getValue());
+        boolean result = this.save(app);
+        ThrowUtils.throwIf(!result, ErrorCode.OPERATION_ERROR, "创建应用失败");
+        return app.getId();
+    }
+
+    @Override
     public String deployApp(Long appId, User loginUser) {
         // 1. 参数校验
         ThrowUtils.throwIf(appId == null || appId <= 0, ErrorCode.PARAMS_ERROR, "应用 ID 错误");
@@ -146,6 +175,11 @@ public class AppServiceImpl extends ServiceImpl<AppMapper, App> implements AppSe
         ThrowUtils.throwIf(!updateResult, ErrorCode.OPERATION_ERROR, "更新应用部署信息失败");
         // 9. 返回可访问的 URL 地址
         return String.format("%s/%s", AppConstant.CODE_DEPLOY_HOST, deployKey);
+    }
+
+    @Override
+    public void generateAppScreenshotAsync(Long appId, String appUrl) {
+        // 截图服务暂未接入，空实现以满足接口要求
     }
 
     @Override
